@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temple Album - WDD 131</title>
+    <meta name="description" content="A responsive temple picture album showcasing temples around the world.">
+    <meta name="author" content="Naomi Fabiola Serrano Bravo">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- CSS Mobile-First Order -->
+    <link rel="stylesheet" href="styles/temples.css">
+    <link rel="stylesheet" href="styles/temples-large.css" media="screen and (min-width: 768px)">
+    
+    <!-- Deferred JavaScript -->
+    <script src="scripts/temples.js" defer></script>
+</head>
+<body>
+    <header>
+        <span class="site-title">Temple Album</span>
+        <button id="menu" aria-label="Toggle Navigation Menu"></button>
+        <nav>
+            <ul class="navigation">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#">Old</a></li>
+                <li><a href="#">New</a></li>
+                <li><a href="#">Large</a></li>
+                <li><a href="#">Small</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Home</h1>
+        <div class="gallery">
+            <figure>
+                <img src="images/caracas_venezuela_temple.jpeg" alt="Caracas Venezuela Temple" loading="lazy" width="400" height="250">
+                <figcaption>Caracas Venezuela Temple</figcaption>
+            </figure>
+            <figure>
+                <img src="images/salt_lake_temple_renovation_rendering.jpeg" alt="Salt Lake Temple" loading="lazy" width="400" height="250">
+                <figcaption>Salt Lake Temple</figcaption>
+            </figure>
+            <figure>
+                <img src="images/sao_paulo_brazil_temple_lds.jpeg" alt="São Paulo Brazil Temple" loading="lazy" width="400" height="250">
+                <figcaption>São Paulo Brazil Temple</figcaption>
+            </figure>
+            <figure>
+                <img src="images/campinas_brazil_temple_lds.jpeg" alt="Campinas Brazil Temple" loading="lazy" width="400" height="250">
+                <figcaption>Campinas Brazil Temple</figcaption>
+            </figure>
+
+            <figure>
+                <img src="images/rome_italy_temple.jpeg" alt="Rome Italy Temple" loading="lazy" width="400" height="250">
+                <figcaption>Rome Italy Temple</figcaption>
+            </figure>
+            <figure>
+                <img src="images/porto_alegre_brazil_temple_lds.jpeg" alt="Porto Alegre Brazil Temple" loading="lazy" width="400" height="250">
+                <figcaption>Porto Alegre Brazil Temple</figcaption>
+            </figure>
+            <figure>
+                <img src="images/curitiba_brazil_temple.jpeg" alt="Curitiba Brazil Temple" loading="lazy" width="400" height="250">
+                <figcaption>Curitiba Brazil Temple</figcaption>
+            </figure>
+            <figure>
+                <img src="images/madrid_spain_temple_lds.jpeg" alt="Madrid Spain Temple" loading="lazy" width="400" height="250">
+                <figcaption>Madrid Spain Temple</figcaption>
+            </figure>
+            <figure>
+                <img src="images/laie_hawaii_temple_lds.jpeg" alt="Laie Hawaii Temple" loading="lazy" width="400" height="250">
+                <figcaption>Laie Hawaii Temple</figcaption>
+            </figure>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy;<span id="currentyear"></span> 🌸 Naomi Fabiola Serrano Bravo 🌸 Brazil</p>
+        <p id="lastModified"></p>
+    </footer>
+</body>
+</html>

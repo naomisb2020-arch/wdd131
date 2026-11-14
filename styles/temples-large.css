@@ -1,0 +1,30 @@
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+}
+
+#menu {
+    display: none;
+}
+
+.navigation {
+    flex-direction: row;
+    margin-top: 0;
+    gap: 0.5rem;
+}
+
+.navigation li {
+    display: block;
+}
+
+.navigation a {
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+}
+
+/* Responsive Multi-Column Grid */
+.gallery {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
