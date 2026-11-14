@@ -20,7 +20,6 @@ body {
     line-height: 1.6;
 }
 
-/* Header & Mobile Navigation */
 header {
     background-color: var(--primary-color);
     color: var(--text-light);
@@ -51,6 +50,11 @@ header {
 
 #menu.open::before {
     content: "✕";
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
 }
 
 .navigation {
