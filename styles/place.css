@@ -1,0 +1,98 @@
+:root {
+  --primary-color: #006b3f;
+  --secondary-color: #ffdf00;
+  --accent-color: #002776;
+  --bg-light: #ffffff;
+  --bg-card-large: rgba(255, 255, 255, 0.88);
+  --text-dark: #1a1a1a;
+  --text-light: #ffffff;
+  --border-subtle: #e0e0e0;
+  --font-main: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  color: var(--text-dark);
+  background-color: var(--bg-light);
+  line-height: 1.5;
+}
+
+header {
+  background-color: var(--primary-color);
+  color: var(--text-light);
+  text-align: center;
+  padding: 1.25rem 1rem;
+  border-bottom: 8px solid var(--secondary-color);
+}
+
+header h1 {
+  font-size: 2rem;
+  letter-spacing: 0.5px;
+}
+
+.hero picture,
+.hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.card {
+  padding: 1.5rem 1rem;
+  text-align: center;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.card h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--text-dark);
+}
+
+.weather-icon-mobile {
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin: 0 auto 1rem auto;
+}
+
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.info-list div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  align-items: baseline;
+}
+
+.info-list dt {
+  font-weight: 700;
+  text-align: right;
+}
+
+.info-list dd {
+  text-align: left;
+}
+
+footer {
+  background-color: var(--primary-color);
+  color: var(--text-light);
+  text-align: center;
+  padding: 1.25rem 1rem;
+  font-size: 0.95rem;
+  border-top: 6px solid var(--accent-color);
+}
+
+footer p + p {
+  margin-top: 0.35rem;
+}

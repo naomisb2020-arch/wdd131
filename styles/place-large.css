@@ -1,0 +1,45 @@
+@media screen and (min-width: 768px) {
+  .hero {
+    position: relative;
+  }
+
+  .card {
+    position: absolute;
+    background-color: var(--bg-card-large);
+    width: 310px;
+    padding: 0 1.25rem 1.25rem 1.25rem;
+    border-bottom: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  }
+
+  .data-card {
+    top: 2rem;
+    left: 2rem;
+  }
+
+  .weather-card {
+    bottom: 2rem;
+    right: 2rem;
+  }
+
+  .card h2 {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    text-align: left;
+    padding: 0.65rem 1rem;
+    margin: 0.75rem 0 1rem -1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .weather-icon-mobile {
+    display: none;
+  }
+
+  .weather-title::after {
+    content: "⛅";
+    font-size: 1.5rem;
+    margin-left: 0.5rem;
+  }
+        }
