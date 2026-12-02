@@ -1,0 +1,341 @@
+:root {
+  --color-primary: #0F2A3D;
+  --color-bg: #F4F6F9;
+  --color-accent: #B84A14;
+  --color-text: #1A2430;
+  --color-border: #C5D0DA;
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body: "Source Sans 3", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+figcaption {
+  font-family: var(--font-heading);
+  line-height: 1.25;
+}
+
+.wrapper {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.top-banner {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  border-bottom: 4px solid var(--color-accent);
+  padding: 1.35rem 0;
+}
+
+.banner-flex {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo-badge {
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 8px;
+  background-color: var(--color-accent);
+  color: #FFFFFF;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.2rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.doc-label {
+  margin: 0 0 0.2rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #DCE5EE;
+}
+
+.top-banner h1 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.main-content {
+  padding-top: 1.75rem;
+  padding-bottom: 2.5rem;
+}
+
+.plan-block {
+  margin-bottom: 2rem;
+}
+
+.plan-block h2 {
+  margin-top: 0;
+  margin-bottom: 0.65rem;
+  color: var(--color-primary);
+  font-size: 1.35rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid var(--color-accent);
+  display: inline-block;
+}
+
+.plan-block p {
+  margin-top: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+code {
+  background-color: #E5ECF2;
+  color: var(--color-primary);
+  padding: 0.12rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.92em;
+}
+
+.meta-line {
+  margin-bottom: 0;
+}
+
+.clean-list {
+  margin: 0.4rem 0 0;
+  padding-left: 1.3rem;
+}
+
+.clean-list li {
+  margin-bottom: 0.5rem;
+}
+
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 1rem;
+  margin-top: 0.85rem;
+}
+
+.color-item {
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 0.85rem;
+}
+
+.color-chip {
+  height: 3.25rem;
+  border-radius: 4px;
+  border: 1px solid rgba(26, 36, 48, 0.25);
+  margin-bottom: 0.5rem;
+}
+
+.chip-primary {
+  background-color: var(--color-primary);
+}
+
+.chip-bg {
+  background-color: var(--color-bg);
+}
+
+.chip-accent {
+  background-color: var(--color-accent);
+}
+
+.chip-text {
+  background-color: var(--color-text);
+}
+
+.color-code {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.color-item p:last-child {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.heading-preview {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.body-preview {
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+/* Wireframes visuales */
+.wf-showcase {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.wf-panel {
+  margin: 0;
+}
+
+.wf-panel figcaption {
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 0.65rem;
+  font-size: 1.05rem;
+}
+
+.wf-mobile-diagram {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 300px;
+  background-color: #FFFFFF;
+  border: 2px solid var(--color-primary);
+  border-radius: 8px;
+  padding: 0.7rem;
+}
+
+.wf-desktop-diagram {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+  background-color: #FFFFFF;
+  border: 2px solid var(--color-primary);
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+
+.wf-zone {
+  border: 1.5px dashed var(--color-primary);
+  background-color: #F9FBFD;
+  border-radius: 5px;
+  padding: 0.65rem 0.75rem;
+  font-size: 0.88rem;
+}
+
+.wf-zone-header,
+.wf-zone-footer {
+  background-color: #E4EBF2;
+  border-style: solid;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.wf-zone-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.wf-title-sm,
+.wf-title-md {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+.wf-sub {
+  font-size: 0.8rem;
+}
+
+.wf-zone-accent {
+  border-color: var(--color-accent);
+  background-color: #FDF7F4;
+}
+
+.wf-zone-heading {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 0.35rem;
+  text-align: center;
+}
+
+.wf-kv {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.84rem;
+  padding: 0.12rem 0;
+  border-bottom: 1px dotted #D5DFE8;
+}
+
+.wf-kv:last-child {
+  border-bottom: none;
+}
+
+.wf-img-placeholder {
+  position: relative;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-weight: 600;
+  color: var(--color-primary);
+  background:
+    linear-gradient(to top right, transparent calc(50% - 1px), rgba(15, 42, 61, 0.25) calc(50% - 1px), rgba(15, 42, 61, 0.25) calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(to bottom right, transparent calc(50% - 1px), rgba(15, 42, 61, 0.25) calc(50% - 1px), rgba(15, 42, 61, 0.25) calc(50% + 1px), transparent calc(50% + 1px)),
+    #EEF3F8;
+}
+
+.wf-img-placeholder span {
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 0.25rem 0.55rem;
+  border-radius: 4px;
+  border: 1px solid var(--color-border);
+}
+
+.wf-img-mobile {
+  min-height: 120px;
+}
+
+.wf-img-desktop {
+  min-height: 170px;
+}
+
+.wf-mini-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 0.45rem;
+  margin-top: 0.4rem;
+}
+
+.wf-mini-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 0.45rem;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.wf-zone-footer {
+  text-align: center;
+  font-size: 0.84rem;
+}
+
+.bottom-banner {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  border-top: 3px solid var(--color-accent);
+  text-align: center;
+  padding: 1rem 0;
+  font-size: 0.92rem;
+}

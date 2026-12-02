@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoControl Lab | Industrial Automation Final Project</title>
+  <meta name="description" content="Overview, team roles, system architecture, and interactive component filter for the AutoControl Lab Industrial Automation Technician final project.">
+  <meta name="author" content="Naomi Serrano">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/base.css">
+  <script src="scripts/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-bar">
+      <a class="brand-link" href="index.html">
+        <span class="brand-badge" aria-hidden="true">AC</span>
+        <span class="brand-name">AutoControl Lab</span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">
+        Menu
+      </button>
+      <nav class="primary-nav" id="primaryNav" aria-label="Main Navigation">
+        <ul>
+          <li><a href="index.html" aria-current="page">Overview</a></li>
+          <li><a href="evidence.html">Evidence & Docs</a></li>
+          <li><a href="notes.html">Technical Notes</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="heroHeading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-tag">Industrial Automation Technician Capstone</p>
+          <h1 id="heroHeading">Automated Process Control & Monitoring System</h1>
+          <p>
+            Group final project presenting our automated control workflow, field sensors and actuators, team responsibilities, build evidence, and basic technical documentation.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#componentsSection">Explore System Components</a>
+            <a class="btn btn-secondary" href="evidence.html">View Evidence & Docs</a>
+          </div>
+        </div>
+        <figure class="hero-media">
+          <img
+            src="images/control-panel-hero.jpg"
+            alt="Industrial automation control assembly and wiring layout during testing"
+            width="800"
+            height="533"
+          >
+          <figcaption>System control assembly and signal verification stage.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="systemHeading">
+      <div class="container">
+        <h2 id="systemHeading">System Operation & Architecture</h2>
+        <p>
+          The automated system reads digital and analog input signals from field sensors, evaluates process conditions through control logic, and drives actuators safely while enforcing interlocks and status indicators.
+        </p>
+        <div class="two-col-grid">
+          <article class="info-card">
+            <h3>Control & Signal Flow</h3>
+            <p>
+              Input devices detect process states and send signals to the controller. Conditional logic sequences outputs for actuators while monitoring safety limits and fault conditions.
+            </p>
+          </article>
+          <article class="info-card">
+            <h3>Testing & Verification</h3>
+            <p>
+              Each subsystem was tested step by step—verifying power rails, input/output response, actuator travel or switching, and emergency stop behavior before full sequence runs.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block section-alt" aria-labelledby="teamHeading">
+      <div class="container">
+        <h2 id="teamHeading">Project Team & Roles</h2>
+        <p>
+          Developed collaboratively as our technical program group project, with clear responsibilities across control logic, hardware wiring, assembly, and documentation.
+        </p>
+        <div class="team-grid" id="teamList"></div>
+      </div>
+    </section>
+
+    <section class="section-block" id="componentsSection" aria-labelledby="componentsHeading">
+      <div class="container">
+        <h2 id="componentsHeading">System Components & Subsystems</h2>
+        <p>
+          Filter the core elements of our automation project by category to inspect their function and control role.
+        </p>
+        <div class="filter-bar" role="group" aria-label="Filter components by category">
+          <button type="button" class="filter-btn is-active" data-category="all">All</button>
+          <button type="button" class="filter-btn" data-category="controller">Controller & Power</button>
+          <button type="button" class="filter-btn" data-category="sensors">Sensors</button>
+          <button type="button" class="filter-btn" data-category="actuators">Actuators & Safety</button>
+        </div>
+        <p class="filter-status" id="componentStatus" aria-live="polite"></p>
+        <div class="cards-grid" id="componentsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bar">
+      <p>AutoControl Lab • Industrial Automation Project • Naomi Serrano</p>
+      <a href="references.html">References</a>
+    </div>
+  </footer>
+</body>
+</html>

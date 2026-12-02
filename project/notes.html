@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technical Notes | AutoControl Lab</title>
+  <meta name="description" content="Submit and review technical observations, test notes, and feedback stored locally for AutoControl Lab.">
+  <meta name="author" content="Naomi Serrano">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/base.css">
+  <script src="scripts/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-bar">
+      <a class="brand-link" href="index.html">
+        <span class="brand-badge" aria-hidden="true">AC</span>
+        <span class="brand-name">AutoControl Lab</span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">
+        Menu
+      </button>
+      <nav class="primary-nav" id="primaryNav" aria-label="Main Navigation">
+        <ul>
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="evidence.html">Evidence &amp; Docs</a></li>
+          <li><a href="notes.html" aria-current="page">Technical Notes</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section-block">
+    <div class="container two-col-grid">
+      <section aria-labelledby="formHeading">
+        <p class="hero-tag">Field &amp; Review Log</p>
+        <h1 id="formHeading">Submit Technical Note</h1>
+        <p>
+          Record a test observation, component check, or review comment. Entries are saved in your browser using <code>localStorage</code>.
+        </p>
+
+        <form class="note-form" id="technicalNoteForm">
+          <div class="form-field">
+            <label for="authorName">Name or Role</label>
+            <input type="text" id="authorName" name="authorName" required placeholder="e.g., Naomi Serrano">
+          </div>
+
+          <div class="form-field">
+            <label for="noteTopic">Topic Category</label>
+            <select id="noteTopic" name="noteTopic" required>
+              <option value="">Select a topic</option>
+              <option value="Sensors & Inputs">Sensors &amp; Inputs</option>
+              <option value="Actuators & Output">Actuators &amp; Output</option>
+              <option value="Safety & Interlocks">Safety &amp; Interlocks</option>
+              <option value="Documentation">Documentation</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="noteSummary">Observation or Note</label>
+            <textarea id="noteSummary" name="noteSummary" rows="4" required placeholder="Describe the test result, adjustment, or observation..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save Note</button>
+            <button type="button" class="btn btn-secondary" id="clearNotesBtn">Clear Saved Notes</button>
+          </div>
+
+          <p class="form-feedback" id="formFeedback" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section aria-labelledby="savedNotesHeading">
+        <h2 id="savedNotesHeading">Saved Technical Notes</h2>
+        <p class="filter-status" id="notesCountStatus" aria-live="polite"></p>
+        <div class="notes-list" id="savedNotesList"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bar">
+      <p>AutoControl Lab &bull; Industrial Automation Project &bull; Naomi Serrano</p>
+      <a href="references.html">References</a>
+    </div>
+  </footer>
+</body>
+</html>

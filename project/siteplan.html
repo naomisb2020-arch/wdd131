@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Planning Document | AutoControl Lab</title>
+  <meta name="description" content="Website planning document for AutoControl Lab, showcasing the Industrial Automation Technician final project.">
+  <meta name="author" content="Naomi Serrano">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/siteplan.css">
+</head>
+<body>
+  <header class="top-banner">
+    <div class="wrapper banner-flex">
+      <div class="logo-badge" aria-hidden="true">AC</div>
+      <div>
+        <p class="doc-label">W05 Website Planning Document</p>
+        <h1>AutoControl Lab</h1>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrapper main-content">
+    <section class="plan-block" aria-labelledby="sec-name">
+      <h2 id="sec-name">1. Site Name</h2>
+      <p>
+        <strong>AutoControl Lab</strong> — Selected to represent our Industrial Automation Technician final project. The name reflects a technical showcase focused on automated process control, system integration, testing evidence, and basic engineering documentation.
+      </p>
+      <p class="meta-line">Optional domain availability: <code>autocontrollab.org</code></p>
+    </section>
+
+    <section class="plan-block" aria-labelledby="sec-purpose">
+      <h2 id="sec-purpose">2. Site Purpose</h2>
+      <p>
+        The website serves as an informative, responsive portfolio and documentation hub for our Industrial Automation Technician group final project. It presents the system's operational overview, introduces the team members and their roles, displays optimized photographic evidence and basic technical documentation, and provides interactive filtering of system components alongside a standard HTML form that saves technical notes or visitor feedback using <code>localStorage</code>.
+      </p>
+      <p>
+        To meet the final project specifications, the site will include at least three main pages with consistent navigation (<code>index.html</code>, <code>evidence.html</code>, and <code>notes.html</code>) plus a dedicated <code>references.html</code> page linked in the footer.
+      </p>
+    </section>
+
+    <section class="plan-block" aria-labelledby="sec-scenarios">
+      <h2 id="sec-scenarios">3. Scenarios</h2>
+      <ul class="clean-list">
+        <li>How does the automated industrial system work, and what sensors, actuators, and control logic are used?</li>
+        <li>Who are the team members behind the project, what role did each member perform, and what photographic or technical evidence supports the build?</li>
+        <li>How can I filter the project's technical components by category or submit and review technical observations through the site?</li>
+      </ul>
+    </section>
+
+    <section class="plan-block" aria-labelledby="sec-colors">
+      <h2 id="sec-colors">4. Color Schema</h2>
+      <p>
+        This custom industrial palette uses high-contrast tones for clear readability and visual hierarchy across mobile and desktop screens:
+      </p>
+      <div class="palette-grid">
+        <article class="color-item">
+          <div class="color-chip chip-primary" aria-hidden="true"></div>
+          <p class="color-code">#0F2A3D</p>
+          <p><strong>Deep Slate Blue:</strong> Used for the header, footer, main headings (<code>h1</code>, <code>h2</code>), and navigation bar.</p>
+        </article>
+
+        <article class="color-item">
+          <div class="color-chip chip-bg" aria-hidden="true"></div>
+          <p class="color-code">#F4F6F9</p>
+          <p><strong>Cool Mist Gray:</strong> Used for the main page background and open layout canvas.</p>
+        </article>
+
+        <article class="color-item">
+          <div class="color-chip chip-accent" aria-hidden="true"></div>
+          <p class="color-code">#B84A14</p>
+          <p><strong>Industrial Copper:</strong> Used for accents, active navigation states, underlines, and interactive buttons.</p>
+        </article>
+
+        <article class="color-item">
+          <div class="color-chip chip-text" aria-hidden="true"></div>
+          <p class="color-code">#1A2430</p>
+          <p><strong>Charcoal Ink:</strong> Used for body paragraphs, lists, and technical descriptions.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="plan-block" aria-labelledby="sec-typography">
+      <h2 id="sec-typography">5. Typography</h2>
+      <ul class="clean-list">
+        <li>
+          <span class="heading-preview">Space Grotesk (sans-serif)</span> — Used for page titles, section headings, navigation links, and card headers to give a clean, technical structure.
+        </li>
+        <li>
+          <span class="body-preview">Source Sans 3 (sans-serif)</span> — Used for body copy, component specifications, lists, and form labels for high legibility on all devices.
+        </li>
+      </ul>
+    </section>
+
+    <section class="plan-block" aria-labelledby="sec-wireframes">
+      <h2 id="sec-wireframes">6. Wireframes</h2>
+      <p>
+        Detailed structural wireframes for the home page (<code>index.html</code>) showing how sections stack in mobile view and organize across wider desktop screens:
+      </p>
+
+      <div class="wf-showcase">
+        <figure class="wf-panel">
+          <figcaption>Mobile View — Single-Column Layout</figcaption>
+          <div class="wf-mobile-diagram">
+            <div class="wf-zone wf-zone-header">
+              <span class="wf-title-sm">Header + Nav Toggle</span>
+              <span class="wf-sub">Brand / Menu</span>
+            </div>
+
+            <div class="wf-zone wf-img-placeholder wf-img-mobile">
+              <span>Hero / System Image (Lazy Load)</span>
+            </div>
+
+            <div class="wf-zone">
+              <div class="wf-zone-heading">Project Overview</div>
+              <div class="wf-kv"><span>Status:</span><span>Prototype</span></div>
+              <div class="wf-kv"><span>Control:</span><span>PLC / Logic</span></div>
+              <div class="wf-kv"><span>Pages:</span><span>3 + Refs</span></div>
+            </div>
+
+            <div class="wf-zone">
+              <div class="wf-zone-heading">Team & Roles</div>
+              <div class="wf-kv"><span>Member 1:</span><span>Role</span></div>
+              <div class="wf-kv"><span>Member 2:</span><span>Role</span></div>
+              <div class="wf-kv"><span>Member 3:</span><span>Role</span></div>
+            </div>
+
+            <div class="wf-zone wf-zone-accent">
+              <div class="wf-zone-heading">Component Filter (JS)</div>
+              <div class="wf-kv"><span>Filters:</span><span>All / Sensors / Actuators</span></div>
+              <div class="wf-kv"><span>Output:</span><span>Dynamic Cards</span></div>
+            </div>
+
+            <div class="wf-zone wf-zone-footer">
+              <span>Footer: Info + References Link</span>
+            </div>
+          </div>
+        </figure>
+
+        <figure class="wf-panel">
+          <figcaption>Desktop View — Wider Multi-Column Layout</figcaption>
+          <div class="wf-desktop-diagram">
+            <div class="wf-zone wf-zone-header wf-col-span-3">
+              <span class="wf-title-md">AutoControl Lab — Header + Horizontal Navigation</span>
+            </div>
+
+            <div class="wf-zone wf-col-left">
+              <div class="wf-zone-heading">System Data</div>
+              <div class="wf-kv"><span>Process:</span><span>Automated Line</span></div>
+              <div class="wf-kv"><span>Inputs:</span><span>Sensors</span></div>
+              <div class="wf-kv"><span>Outputs:</span><span>Actuators</span></div>
+              <div class="wf-kv"><span>Safety:</span><span>Interlocks</span></div>
+              <div class="wf-kv"><span>Docs:</span><span>Specs & Photos</span></div>
+            </div>
+
+            <div class="wf-zone wf-img-placeholder wf-img-desktop">
+              <span>Hero Banner / Main System Photo</span>
+            </div>
+
+            <div class="wf-zone wf-col-right">
+              <div class="wf-zone-heading">Team & Notes</div>
+              <div class="wf-kv"><span>Members:</span><span>Group Roles</span></div>
+              <div class="wf-kv"><span>Evidence:</span><span>Photos & Logs</span></div>
+              <div class="wf-kv"><span>Form:</span><span>localStorage</span></div>
+              <div class="wf-kv"><span>Filter:</span><span>JS Array</span></div>
+            </div>
+
+            <div class="wf-zone wf-zone-accent wf-col-span-3">
+              <div class="wf-zone-heading">Dynamic Component Cards Grid (Filtered by Category via JavaScript)</div>
+              <div class="wf-mini-cards">
+                <div class="wf-mini-card">Component Card 1</div>
+                <div class="wf-mini-card">Component Card 2</div>
+                <div class="wf-mini-card">Component Card 3</div>
+              </div>
+            </div>
+
+            <div class="wf-zone wf-zone-footer wf-col-span-3">
+              <span>Standard Footer — Copyright • Author • References Page Link</span>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom-banner">
+    <div class="wrapper">
+      <p>AutoControl Lab • WDD 131 Website Planning Document • Naomi Serrano</p>
+    </div>
+  </footer>
+</body>
+</html>
