@@ -2,6 +2,7 @@
   --primary-navy: #1E3A5F;
   --primary-dark: #142842;
   --accent-amber: #B45309;
+  --error-red: #B91C1C;
   --bg-page: #F4F6F9;
   --bg-card: #E6ECF2;
   --surface-white: #FFFFFF;
@@ -59,7 +60,7 @@ body {
 
 .form-group {
   margin-bottom: 1.15rem;
-  border: none;
+  border: 0;
 }
 
 .field-title {
@@ -71,7 +72,7 @@ body {
 }
 
 .req {
-  color: #B91C1C;
+  color: var(--error-red);
 }
 
 .sub-hint {
@@ -168,7 +169,7 @@ textarea:focus {
   font-weight: 700;
   color: var(--surface-white);
   background-color: var(--primary-navy);
-  border: none;
+  border: 0;
   border-radius: 4px;
   cursor: pointer;
   transition: background-color 0.2s ease;
@@ -219,4 +220,22 @@ textarea:focus {
 .site-footer p + p {
   margin-top: 0.25rem;
   opacity: 0.9;
+}
+
+@media (min-width: 640px) {
+  .site-header,
+  .site-footer {
+    max-width: 640px;
+    border-radius: 6px;
+  }
+
+  .form-wrapper {
+    max-width: 640px;
+    margin: 1.25rem auto;
+  }
+
+  .review-form,
+  .confirmation-card {
+    padding: 1.75rem;
+  }
 }
