@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Review Form - WDD 131</title>
+  <meta name="description" content="Submit a product review including overall rating, installation date, useful features, and optional feedback.">
+  <meta name="author" content="Naomi Fabiola Serrano Bravo">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/form.css">
+  <script src="scripts/form.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>Product Review</h1>
+  </header>
+
+  <main class="form-wrapper">
+    <form method="get" action="review.html" class="review-form">
+      <!-- Product Name -->
+      <div class="form-group">
+        <label for="product-name" class="field-title">Product Name <span class="req">*</span></label>
+        <select id="product-name" name="productName" required>
+          <option value="" disabled selected>Select a Product ...</option>
+        </select>
+      </div>
+
+      <!-- Overall Rating -->
+      <fieldset class="form-group rating-group">
+        <legend class="field-title">Overall Rating <span class="req">*</span></legend>
+        <div class="stars-grid">
+          <div class="star-item">
+            <label for="rating1">☆</label>
+            <input type="radio" id="rating1" name="rating" value="1" required>
+          </div>
+          <div class="star-item">
+            <label for="rating2">☆☆</label>
+            <input type="radio" id="rating2" name="rating" value="2" required>
+          </div>
+          <div class="star-item">
+            <label for="rating3">☆☆☆</label>
+            <input type="radio" id="rating3" name="rating" value="3" required>
+          </div>
+          <div class="star-item">
+            <label for="rating4">☆☆☆☆</label>
+            <input type="radio" id="rating4" name="rating" value="4" required>
+          </div>
+          <div class="star-item">
+            <label for="rating5">☆☆☆☆☆</label>
+            <input type="radio" id="rating5" name="rating" value="5" required>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Date of Installation -->
+      <div class="form-group">
+        <label for="install-date" class="field-title">Date of Installation <span class="req">*</span></label>
+        <input type="date" id="install-date" name="installDate" required>
+      </div>
+
+      <!-- Useful Features -->
+      <fieldset class="form-group checkbox-group">
+        <legend class="field-title">
+          Which features did you find useful in the product?
+          <span class="sub-hint">(Check all that apply)</span>
+        </legend>
+        <div class="check-item">
+          <input type="checkbox" id="feat-durability" name="features" value="durability">
+          <label for="feat-durability">Durability</label>
+        </div>
+        <div class="check-item">
+          <input type="checkbox" id="feat-ease" name="features" value="ease-of-use">
+          <label for="feat-ease">Ease of Use</label>
+        </div>
+        <div class="check-item">
+          <input type="checkbox" id="feat-performance" name="features" value="performance">
+          <label for="feat-performance">Performance</label>
+        </div>
+        <div class="check-item">
+          <input type="checkbox" id="feat-design" name="features" value="design">
+          <label for="feat-design">Design</label>
+        </div>
+      </fieldset>
+
+      <!-- Written Review -->
+      <div class="form-group">
+        <label for="written-review" class="field-title">
+          Written Review <span class="optional-tag">(Optional)</span>
+        </label>
+        <textarea id="written-review" name="writtenReview" rows="5"></textarea>
+      </div>
+
+      <!-- User Name -->
+      <div class="form-group">
+        <label for="user-name" class="field-title">
+          Your Name <span class="optional-tag">(Optional)</span>
+        </label>
+        <input type="text" id="user-name" name="userName">
+      </div>
+
+      <!-- Submit Button -->
+      <div class="form-group">
+        <input type="submit" value="Post Review" class="submit-btn">
+      </div>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <p>©<span id="current-year"></span> | Naomi Fabiola Serrano Bravo | Brazil</p>
+    <p id="last-modified"></p>
+  </footer>
+</body>
+</html>
