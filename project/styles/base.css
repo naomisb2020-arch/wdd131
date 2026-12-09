@@ -218,7 +218,7 @@ h3 {
   gap: 0.75rem;
 }
 
-.btn {
+.action-btn {
   display: inline-block;
   padding: 0.65rem 1.15rem;
   border-radius: 6px;
@@ -230,24 +230,24 @@ h3 {
   cursor: pointer;
 }
 
-.btn-primary {
+.action-btn--primary {
   background-color: var(--color-accent);
   color: #FFFFFF;
 }
 
-.btn-primary:hover,
-.btn-primary:focus-visible {
+.action-btn--primary:hover,
+.action-btn--primary:focus-visible {
   background-color: var(--color-accent-hover);
 }
 
-.btn-secondary {
+.action-btn--secondary {
   background-color: transparent;
   color: var(--color-primary);
   border-color: var(--color-primary);
 }
 
-.btn-secondary:hover,
-.btn-secondary:focus-visible {
+.action-btn--secondary:hover,
+.action-btn--secondary:focus-visible {
   background-color: var(--color-primary);
   color: #FFFFFF;
 }
