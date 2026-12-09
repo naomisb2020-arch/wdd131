@@ -6,19 +6,42 @@
   <title>References | AutoControl Lab</title>
   <meta name="description" content="References and sources used in the AutoControl Lab Industrial Automation final project.">
   <meta name="author" content="Naomi Serrano">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/base.css">
+  <script src="scripts/main.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <div class="container header-bar">
-      <a class="brand-link" href="index.html">
-        <span class="brand-badge" aria-hidden="true">AC</span>
-        <span class="brand-name">AutoControl Lab</span>
-      </a>
-      <nav class="primary-nav is-open" aria-label="Main Navigation">
+    <div class="header-bar">
+      <div class="brand-group">
+        <button
+          type="button"
+          class="logo-zoom-btn"
+          id="logoZoomBtn"
+          aria-label="View class emblem in full size"
+          title="Click to enlarge emblem"
+        >
+          <img
+            class="brand-logo"
+            src="images/class-logo.jpg"
+            alt="AutoControl Lab - Turma 2026 course emblem"
+            width="120"
+            height="120"
+          >
+        </button>
+        <a class="brand-link" href="index.html">
+          <span class="brand-name">AutoControl Lab</span>
+        </a>
+      </div>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">
+        Menu
+      </button>
+      <nav class="primary-nav" id="primaryNav" aria-label="Main Navigation">
         <ul>
           <li><a href="index.html">Overview</a></li>
-          <li><a href="evidence.html">Evidence &amp; Docs</a></li>
+          <li><a href="evidence.html">Evidence & Docs</a></li>
           <li><a href="notes.html">Technical Notes</a></li>
         </ul>
       </nav>
@@ -34,6 +57,7 @@
       <ul>
         <li>Course curriculum materials and web development standards for WDD 131 (BYU-Pathway Worldwide / BYU-Idaho).</li>
         <li>Industrial automation control, sensor/actuator wiring, and safety interlock principles from technical coursework and lab documentation.</li>
+        <li>Turma 2026 course emblem created by the project author using AI for course-themed project identification (not an official institutional logo).</li>
         <li>Photographs and diagrams captured or prepared by the project team during assembly and bench testing.</li>
       </ul>
     </div>
@@ -41,9 +65,27 @@
 
   <footer class="site-footer">
     <div class="container footer-bar">
-      <p>AutoControl Lab &bull; Industrial Automation Project &bull; Naomi Serrano</p>
+      <p>AutoControl Lab • Industrial Automation Project • Naomi Serrano</p>
       <a href="references.html" aria-current="page">References</a>
     </div>
   </footer>
+
+  <dialog class="logo-modal" id="logoModal" aria-labelledby="logoModalTitle">
+    <div class="logo-modal-content">
+      <div class="logo-modal-header">
+        <h2 id="logoModalTitle">Course Emblem • Turma 2026</h2>
+        <button type="button" class="modal-close-btn" id="closeLogoModal" aria-label="Close emblem preview">
+          Close
+        </button>
+      </div>
+      <img
+        src="images/class-logo.jpg"
+        alt="AutoControl Lab - Industrial Automation Turma 2026 emblem"
+        width="420"
+        height="420"
+        loading="lazy"
+      >
+    </div>
+  </dialog>
 </body>
 </html>

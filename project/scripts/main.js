@@ -1,28 +1,48 @@
 const teamMembers = [
   {
-    name: "Member 1 — Control & Logic",
-    role: "Control Sequence & Testing",
-    summary: "Structured the automation sequence, state conditions, and functional test checklist."
+    name: "Naomi Serrano Bravo",
+    role: "Project Leader",
+    summary: "Supervises each stage of project development, assists across technical areas, distributes tasks, and coordinates team members."
   },
   {
-    name: "Member 2 — Electrical & Panel",
-    role: "Power Distribution & Wiring",
-    summary: "Organized circuit protection, terminal blocks, cable routing, and signal continuity checks."
+    name: "Marcos da Silva",
+    role: "Control Programming Lead",
+    summary: "Develops and implements control programming logic for automated system operation."
   },
   {
-    name: "Member 3 — Field & Assembly",
-    role: "Sensors, Actuators & Documentation",
-    summary: "Mounted field devices, verified mechanical alignment, and compiled technical evidence."
+    name: "Pedro Salviano",
+    role: "Commissioning Lead",
+    summary: "Coordinates and supervises final testing of plant equipment and systems across project stages."
+  },
+  {
+    name: "Rafael Gabriel",
+    role: "Electrical Diagrams Lead",
+    summary: "Reviews, updates, and maintains electrical schematics and drawings based on field modifications across project stages."
+  },
+  {
+    name: "Nataly Freire",
+    role: "Evidence & Technical Reports Lead",
+    summary: "Compiles, drafts, and organizes progress reports, test protocols, and technical results across project stages."
+  },
+  {
+    name: "Maria Elenita",
+    role: "Photo Evidence Lead",
+    summary: "Documents and classifies visual records of equipment condition, assembly, and testing across project stages."
+  },
+  {
+    name: "Viviane Lanza",
+    role: "Document Control Lead",
+    summary: "Tracks pending and completed documents, maintains filing order, and ensures on-time deliverables across project stages."
   }
 ];
 
 const systemComponents = [
   {
     id: "plc-unit",
-    name: "Main Logic Controller",
+    name: "SIMATIC S7-1500 PLC (Siemens)",
     category: "controller",
     signalType: "Digital & Analog I/O",
-    description: "Executes sequence logic, timers, and safety interlock conditions based on field inputs."
+    description: "High-performance modular programmable logic controller (PLC) designed to automate complex industrial machines and processes, featuring fast processing, built-in diagnostics, and high expansion capability."
   },
   {
     id: "psu-rail",
@@ -33,17 +53,17 @@ const systemComponents = [
   },
   {
     id: "prox-sensor",
-    name: "Inductive Proximity Sensors",
+    name: "Inductive & Capacitive Proximity Sensors",
     category: "sensors",
     signalType: "Digital Input (24V)",
-    description: "Detects metallic part presence and position without physical contact during cycle steps."
+    description: "Detects workpieces and supports material sorting through control logic: the inductive sensor detects metal parts, while the capacitive sensor detects any material type."
   },
   {
     id: "limit-switch",
-    name: "End-of-Stroke Limit Switches",
+    name: "Reed Switch Sensor",
     category: "sensors",
-    signalType: "Digital Input (NC/NO)",
-    description: "Confirms mechanical stroke limits and prevents over-travel during actuator movement."
+    signalType: "Digital Input (NO/NC)",
+    description: "Detects workpieces along the sorting chute to track item counts by material type."
   },
   {
     id: "solenoid-valve",
@@ -54,10 +74,10 @@ const systemComponents = [
   },
   {
     id: "estop-circuit",
-    name: "Emergency Stop & Status Beacon",
+    name: "Emergency Stop",
     category: "actuators",
     signalType: "Safety & Signaling",
-    description: "Halts hazardous output motion immediately when triggered and displays clear system states."
+    description: "Can be triggered in an emergency to immediately halt the conveyor belt and de-energize actuator operation."
   }
 ];
 
@@ -66,25 +86,28 @@ const evidenceRecords = [
     id: "panel-wiring",
     title: "Control Panel & Terminal Bus",
     category: "wiring",
+    badge: "WIRING & ELECTRICAL",
     image: "images/evidence-wiring.jpg",
-    alt: "Organized terminal blocks and labeled conductors inside the control enclosure",
-    notes: "Verified conductor continuity, ferrule crimping, and clear separation between power and signal lines."
+    alt: "Terminal blocks X1 to X7, TVS surge protection, and labeled wiring inside the control panel",
+    notes: "Verified continuity, ferrule crimping, and separation between 24V power and signal lines. Installed TVS P6KE36CA surge protection (1D3, 1D5) and wired terminal blocks X1–X7 with isolated GND per Labtrix XP1712 schematics."
   },
   {
     id: "sensor-check",
     title: "Sensor Detection & Signal Test",
-    category: "testing",
+    category: "sensors",
+    badge: "TESTING & SENSORS",
     image: "images/evidence-sensors.jpg",
-    alt: "Testing sensor actuation and controller input indicators on the bench",
-    notes: "Confirmed target sensing distance and input indicator response before enabling actuator outputs."
+    alt: "Inductive and capacitive proximity sensors on the sorting plant",
+    notes: "Calibrated inductive and capacitive sensors for metal vs. plastic detection, verified alignment, and confirmed Schneider RMCL55BD analog isolation modules (2U1, 2U4) for 0–10V / 4–20mA speed signals."
   },
   {
     id: "cycle-verification",
     title: "Automated Cycle & Safety Interlock",
     category: "testing",
+    badge: "TESTING & INTERLOCK",
     image: "images/evidence-cycle.jpg",
-    alt: "Verifying automated sequence steps and safety stop response",
-    notes: "Tested step transitions, timer holds, and emergency stop de-energization across complete cycles."
+    alt: "Pneumatic cylinders, safety relays, and material sorting ramps",
+    notes: "Verified sequence logic, timers, shift tracking, emergency stop de-energization with relays 11KA/13KA, cylinder stroke times, and piece routing to sorting ramps."
   }
 ];
 
@@ -104,6 +127,30 @@ function toggleNavigation() {
     const nextState = !isExpanded;
     toggleBtn.setAttribute("aria-expanded", `${nextState}`);
     navMenu.classList.toggle("is-open", nextState);
+  });
+}
+
+function setupLogoModal() {
+  const openBtn = document.querySelector("#logoZoomBtn");
+  const modal = document.querySelector("#logoModal");
+  const closeBtn = document.querySelector("#closeLogoModal");
+
+  if (!openBtn || !modal || !closeBtn) {
+    return;
+  }
+
+  openBtn.addEventListener("click", () => {
+    modal.showModal();
+  });
+
+  closeBtn.addEventListener("click", () => {
+    modal.close();
+  });
+
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) {
+      modal.close();
+    }
   });
 }
 
@@ -231,7 +278,7 @@ function renderEvidence(selectedFilter) {
             height="533"
             ${lazyAttr}
           >
-          <span class="role-badge">${record.category}</span>
+          <span class="role-badge">${record.badge}</span>
           <h3>${record.title}</h3>
           <p>${record.notes}</p>
         </article>
@@ -353,6 +400,7 @@ function setupNotesForm() {
 }
 
 toggleNavigation();
+setupLogoModal();
 renderTeamMembers();
 setupCategoryFilters();
 setupEvidenceFilters();

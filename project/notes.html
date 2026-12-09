@@ -14,18 +14,34 @@
 </head>
 <body>
   <header class="site-header">
-    <div class="container header-bar">
-      <a class="brand-link" href="index.html">
-        <span class="brand-badge" aria-hidden="true">AC</span>
-        <span class="brand-name">AutoControl Lab</span>
-      </a>
+    <div class="header-bar">
+      <div class="brand-group">
+        <button
+          type="button"
+          class="logo-zoom-btn"
+          id="logoZoomBtn"
+          aria-label="View class emblem in full size"
+          title="Click to enlarge emblem"
+        >
+          <img
+            class="brand-logo"
+            src="images/class-logo.jpg"
+            alt="AutoControl Lab - Turma 2026 course emblem"
+            width="120"
+            height="120"
+          >
+        </button>
+        <a class="brand-link" href="index.html">
+          <span class="brand-name">AutoControl Lab</span>
+        </a>
+      </div>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">
         Menu
       </button>
       <nav class="primary-nav" id="primaryNav" aria-label="Main Navigation">
         <ul>
           <li><a href="index.html">Overview</a></li>
-          <li><a href="evidence.html">Evidence &amp; Docs</a></li>
+          <li><a href="evidence.html">Evidence & Docs</a></li>
           <li><a href="notes.html" aria-current="page">Technical Notes</a></li>
         </ul>
       </nav>
@@ -35,7 +51,7 @@
   <main class="section-block">
     <div class="container two-col-grid">
       <section aria-labelledby="formHeading">
-        <p class="hero-tag">Field &amp; Review Log</p>
+        <p class="hero-tag">Field & Review Log</p>
         <h1 id="formHeading">Submit Technical Note</h1>
         <p>
           Record a test observation, component check, or review comment. Entries are saved in your browser using <code>localStorage</code>.
@@ -51,9 +67,9 @@
             <label for="noteTopic">Topic Category</label>
             <select id="noteTopic" name="noteTopic" required>
               <option value="">Select a topic</option>
-              <option value="Sensors & Inputs">Sensors &amp; Inputs</option>
-              <option value="Actuators & Output">Actuators &amp; Output</option>
-              <option value="Safety & Interlocks">Safety &amp; Interlocks</option>
+              <option value="Sensors & Inputs">Sensors & Inputs</option>
+              <option value="Actuators & Output">Actuators & Output</option>
+              <option value="Safety & Interlocks">Safety & Interlocks</option>
               <option value="Documentation">Documentation</option>
             </select>
           </div>
@@ -82,9 +98,27 @@
 
   <footer class="site-footer">
     <div class="container footer-bar">
-      <p>AutoControl Lab &bull; Industrial Automation Project &bull; Naomi Serrano</p>
+      <p>AutoControl Lab • Industrial Automation Project • Naomi Serrano</p>
       <a href="references.html">References</a>
     </div>
   </footer>
+
+  <dialog class="logo-modal" id="logoModal" aria-labelledby="logoModalTitle">
+    <div class="logo-modal-content">
+      <div class="logo-modal-header">
+        <h2 id="logoModalTitle">Course Emblem • Turma 2026</h2>
+        <button type="button" class="modal-close-btn" id="closeLogoModal" aria-label="Close emblem preview">
+          Close
+        </button>
+      </div>
+      <img
+        src="images/class-logo.jpg"
+        alt="AutoControl Lab - Industrial Automation Turma 2026 emblem"
+        width="420"
+        height="420"
+        loading="lazy"
+      >
+    </div>
+  </dialog>
 </body>
 </html>

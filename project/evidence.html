@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Evidence &amp; Docs | AutoControl Lab</title>
-  <meta name="description" content="Assembly evidence, testing logs, and basic technical documentation for the AutoControl Lab automation project.">
+  <title>AutoControl Lab | Evidence & Technical Documentation</title>
+  <meta name="description" content="Build evidence, wiring and sensor validation records, automated cycle testing, and basic technical documentation for the AutoControl Lab project.">
   <meta name="author" content="Naomi Serrano">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,18 +14,34 @@
 </head>
 <body>
   <header class="site-header">
-    <div class="container header-bar">
-      <a class="brand-link" href="index.html">
-        <span class="brand-badge" aria-hidden="true">AC</span>
-        <span class="brand-name">AutoControl Lab</span>
-      </a>
+    <div class="header-bar">
+      <div class="brand-group">
+        <button
+          type="button"
+          class="logo-zoom-btn"
+          id="logoZoomBtn"
+          aria-label="View class emblem in full size"
+          title="Click to enlarge emblem"
+        >
+          <img
+            class="brand-logo"
+            src="images/class-logo.jpg"
+            alt="AutoControl Lab - Turma 2026 course emblem"
+            width="120"
+            height="120"
+          >
+        </button>
+        <a class="brand-link" href="index.html">
+          <span class="brand-name">AutoControl Lab</span>
+        </a>
+      </div>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">
         Menu
       </button>
       <nav class="primary-nav" id="primaryNav" aria-label="Main Navigation">
         <ul>
           <li><a href="index.html">Overview</a></li>
-          <li><a href="evidence.html" aria-current="page">Evidence &amp; Docs</a></li>
+          <li><a href="evidence.html" aria-current="page">Evidence & Docs</a></li>
           <li><a href="notes.html">Technical Notes</a></li>
         </ul>
       </nav>
@@ -35,17 +51,19 @@
   <main>
     <section class="section-block" aria-labelledby="evidenceHeading">
       <div class="container">
-        <p class="hero-tag">Build &amp; Verification Records</p>
-        <h1 id="evidenceHeading">Project Evidence &amp; Basic Technical Documentation</h1>
-        <p>
+        <p class="hero-tag">Build & Verification Records</p>
+        <h1 id="evidenceHeading">Project Evidence & Basic Technical Documentation</h1>
+        <p class="section-intro">
           Records from panel wiring, sensor and actuator bench verification, safety interlock checks, and core operating procedures.
         </p>
 
-        <div class="filter-bar" role="group" aria-label="Filter evidence records">
+        <div class="filter-bar" role="group" aria-label="Filter project evidence records">
           <button type="button" class="filter-btn is-active" data-evidence-filter="all">All Evidence</button>
-          <button type="button" class="filter-btn" data-evidence-filter="wiring">Wiring &amp; Power</button>
+          <button type="button" class="filter-btn" data-evidence-filter="wiring">Wiring & Power</button>
           <button type="button" class="filter-btn" data-evidence-filter="testing">Sequence Testing</button>
+          <button type="button" class="filter-btn" data-evidence-filter="sensors">Sensor & Control</button>
         </div>
+
         <p class="filter-status" id="evidenceStatus" aria-live="polite"></p>
         <div class="cards-grid" id="evidenceGrid"></div>
       </div>
@@ -54,18 +72,28 @@
     <section class="section-block section-alt" aria-labelledby="docsHeading">
       <div class="container">
         <h2 id="docsHeading">Basic Technical Documentation</h2>
-        <div class="two-col-grid">
+        <div class="info-grid docs-grid">
           <article class="info-card">
-            <h3>Startup &amp; Energizing Sequence</h3>
-            <p>
-              Confirm emergency stop buttons are unlatched, verify line supply and 24V DC rail stability, close main protection breakers, and check indicator lamps before starting an automated cycle.
-            </p>
+            <h3>Startup & Energizing Sequence</h3>
+            <ol>
+              <li>Confirm emergency stop buttons are unlatched and safety relays healthy.</li>
+              <li>Verify 24V DC supply rails (V1, V2) stability and line voltage at terminal X001.</li>
+              <li>Close main circuit breakers (1F2, 1F4) and check system indicator lamps.</li>
+              <li>Establish PLC communication (Siemens LOGO! 8.4 / S7-1500) via Ethernet TCP/IP.</li>
+              <li>Initialize conveyor drive references through RMCL55BD isolated converters.</li>
+              <li>Verify sensor initial states (piece presence, cylinder retracted reed switches) before starting cycle.</li>
+            </ol>
           </article>
+
           <article class="info-card">
-            <h3>Fault &amp; Maintenance Checkpoints</h3>
-            <p>
-              If a cycle step pauses or faults, inspect sensor alignment and LED state indicators, verify actuator return position, and log observations in the Technical Notes page.
-            </p>
+            <h3>Fault & Maintenance Checkpoints</h3>
+            <ol>
+              <li><strong>Cycle halt or fault:</strong> Inspect sensor alignment, LED indicators, and lens cleanliness (6B1, 6B3, 6B5, XUKC1).</li>
+              <li><strong>Loss of power:</strong> Check 10A main fuse, 24VDC power supply output, and TVS P6KE36CA surge protectors.</li>
+              <li><strong>Actuator jam:</strong> Verify 6-bar pneumatic pressure, manifold solenoid valves (10Y1–10Y7), and cylinder reed switches (8B/9B).</li>
+              <li><strong>Comm fault:</strong> Check Ethernet cabling, IP subnets, and Node-RED / TIA Portal communication.</li>
+              <li><strong>Conveyor friction:</strong> Inspect belt tracking and lubricate rollers/bearings as documented in Week 2.</li>
+            </ol>
           </article>
         </div>
       </div>
@@ -74,9 +102,27 @@
 
   <footer class="site-footer">
     <div class="container footer-bar">
-      <p>AutoControl Lab &bull; Industrial Automation Project &bull; Naomi Serrano</p>
+      <p>AutoControl Lab • Industrial Automation Project • Naomi Serrano</p>
       <a href="references.html">References</a>
     </div>
   </footer>
+
+  <dialog class="logo-modal" id="logoModal" aria-labelledby="logoModalTitle">
+    <div class="logo-modal-content">
+      <div class="logo-modal-header">
+        <h2 id="logoModalTitle">Course Emblem • Turma 2026</h2>
+        <button type="button" class="modal-close-btn" id="closeLogoModal" aria-label="Close emblem preview">
+          Close
+        </button>
+      </div>
+      <img
+        src="images/class-logo.jpg"
+        alt="AutoControl Lab - Industrial Automation Turma 2026 emblem"
+        width="420"
+        height="420"
+        loading="lazy"
+      >
+    </div>
+  </dialog>
 </body>
 </html>
